@@ -1,0 +1,188 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/fredoka';
+@import '@fontsource-variable/inter';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* ---------- Tokens ---------- */
+:root {
+	color-scheme: light;
+	--ground: #f6f7f2;
+	--surface: #ffffff;
+	--surface-2: #edf0e8;
+	--surface-3: #e2e7dc;
+	--ink: #16203a;
+	--ink-2: #4b5670;
+	--ink-3: #7c869c;
+
+	--spark: #ffd23f;
+	--spark-deep: #ff9f1c;
+	--spark-ink: #3a2a00;
+
+	--free: #34d399;
+	--free-ink: #0b7a52;
+	--busy: #ff6b6b;
+	--busy-ink: #c23b3b;
+	--offline: #8b95a8;
+	--operational: #16203a;
+
+	--glow: 0 0 0 0 transparent;
+	--scrim: rgba(22, 32, 58, 0.35);
+	--map-veil: rgba(246, 247, 242, 0);
+	--radius-sheet: 28px;
+	--radius-card: 22px;
+	--ease-spring: linear(0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%, 0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1);
+	--ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme='dark'] {
+	color-scheme: dark;
+	--ground: #0a1330;
+	--surface: #111c40;
+	--surface-2: #18254f;
+	--surface-3: #213060;
+	--ink: #eef2ff;
+	--ink-2: #b4bedb;
+	--ink-3: #8090b8;
+
+	--spark: #ffd84d;
+	--spark-deep: #ffa530;
+	--spark-ink: #2a1d00;
+
+	--free: #4ef0ab;
+	--free-ink: #4ef0ab;
+	--busy: #ff7a7a;
+	--busy-ink: #ff9b9b;
+	--offline: #6c7898;
+	--operational: #ffd84d;
+
+	--scrim: rgba(3, 7, 22, 0.55);
+}
+
+@theme inline {
+	--color-ground: var(--ground);
+	--color-surface: var(--surface);
+	--color-surface-2: var(--surface-2);
+	--color-surface-3: var(--surface-3);
+	--color-ink: var(--ink);
+	--color-ink-2: var(--ink-2);
+	--color-ink-3: var(--ink-3);
+	--color-spark: var(--spark);
+	--color-spark-deep: var(--spark-deep);
+	--color-spark-ink: var(--spark-ink);
+	--color-free: var(--free);
+	--color-free-ink: var(--free-ink);
+	--color-busy: var(--busy);
+	--color-busy-ink: var(--busy-ink);
+	--color-offline: var(--offline);
+	--font-display: 'Fredoka Variable', 'Nunito', ui-rounded, system-ui, sans-serif;
+	--font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ---------- Base ---------- */
+html,
+body {
+	height: 100%;
+	background: var(--ground);
+	color: var(--ink);
+	font-family: var(--font-sans);
+	-webkit-font-smoothing: antialiased;
+	-webkit-tap-highlight-color: transparent;
+	overscroll-behavior: none;
+}
+
+body {
+	font-size: 16px;
+	line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+	font-family: var(--font-display);
+	letter-spacing: -0.02em;
+	line-height: 1.02;
+	font-weight: 600;
+}
+
+::selection {
+	background: var(--spark);
+	color: var(--spark-ink);
+}
+
+:focus-visible {
+	outline: 3px solid var(--spark-deep);
+	outline-offset: 3px;
+	border-radius: 12px;
+}
+
+button {
+	cursor: pointer;
+}
+
+/* Squishy press for every tappable thing. Transform only. */
+.squish {
+	transition: transform 380ms var(--ease-spring);
+	will-change: transform;
+}
+.squish:active {
+	transform: scale(0.94);
+	transition-duration: 90ms;
+	transition-timing-function: ease-out;
+}
+
+.tabular {
+	font-variant-numeric: tabular-nums;
+}
+
+.safe-top {
+	padding-top: max(12px, env(safe-area-inset-top));
+}
+.safe-bottom {
+	padding-bottom: max(12px, env(safe-area-inset-bottom));
+}
+
+/* Reduced motion: swap travel for simple fades. Toggled by OS or by the in-app setting. */
+@media (prefers-reduced-motion: reduce) {
+	:root:not([data-motion='full']) *,
+	:root:not([data-motion='full']) *::before,
+	:root:not([data-motion='full']) *::after {
+		animation-duration: 0.001ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 160ms !important;
+		transition-property: opacity, background-color, color !important;
+	}
+}
+[data-motion='reduced'] *,
+[data-motion='reduced'] *::before,
+[data-motion='reduced'] *::after {
+	animation-duration: 0.001ms !important;
+	animation-iteration-count: 1 !important;
+	transition-duration: 160ms !important;
+	transition-property: opacity, background-color, color !important;
+}
+
+/* View transitions: shared element between list card and detail sheet */
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation-duration: 260ms;
+}
+::view-transition-group(*) {
+	animation-duration: 420ms;
+	animation-timing-function: var(--ease-out);
+}
+
+/* MapLibre tidy-up */
+.maplibregl-ctrl-attrib {
+	font-size: 11px !important;
+	background: color-mix(in srgb, var(--surface) 85%, transparent) !important;
+	color: var(--ink-2) !important;
+	border-radius: 12px 0 0 0 !important;
+}
+.maplibregl-ctrl-attrib a {
+	color: var(--ink-2) !important;
+}
+.maplibregl-canvas:focus-visible {
+	outline: none;
+}

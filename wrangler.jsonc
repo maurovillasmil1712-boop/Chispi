@@ -1,0 +1,23 @@
+// Cloudflare config for the Chispi web app (SvelteKit on Workers + static assets).
+// Create the D1 database once, then paste its id below (see README "Deploy"):
+//   npx wrangler d1 create chispi
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "chispi",
+	"compatibility_date": "2026-11-01",
+	"compatibility_flags": ["nodejs_als"],
+	"assets": { "binding": "ASSETS" },
+	"routes": [
+		{ "pattern": "chispiapp.com", "custom_domain": true },
+		{ "pattern": "www.chispiapp.com", "custom_domain": true }
+	],
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "chispi",
+			"database_id": "00000000-0000-0000-0000-000000000000",
+			"migrations_dir": "migrations"
+		}
+	],
+	"observability": { "enabled": true }
+}

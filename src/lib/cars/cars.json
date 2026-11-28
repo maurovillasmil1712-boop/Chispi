@@ -1,0 +1,143 @@
+{
+	"checkedAt": "2026-11-28",
+	"notes": "Specs gathered by web search on 2026-11-28. Each variant carries its own source URL. Figures marked 'provisional' come from pre-homologation press material and should be re-checked.",
+	"models": [
+		{
+			"id": "glc",
+			"name": "Mercedes GLC",
+			"body": "glc",
+			"hero": true,
+			"personality": { "es": "El tranquilo y elegante. Protagonista del garaje.", "en": "The calm, classy one. Hero of the garage." },
+			"colors": ["#1b1e25", "#c9ced6", "#f4f4f1", "#2f4d7a", "#7a1f2b"],
+			"defaultColor": "#1b1e25",
+			"askVariant": true,
+			"variants": [
+				{
+					"id": "glc-400-eq",
+					"name": "GLC 400 4MATIC with EQ Technology",
+					"kind": "bev",
+					"usableKwh": 94,
+					"wltpKm": 713,
+					"dcKw": 330,
+					"acKw": 11,
+					"acKwOptional": 22,
+					"connectors": ["CCS2", "TYPE2"],
+					"source": "https://media.mercedes-benz.com/en/press-kit/8fa9180e-edb4-4629-8c85-e2bc3c6e1468/article/c25c6609-7ee7-49f0-944f-f39a1f3b1141",
+					"notes": "94 kWh, up to 713 km and 330 kW are provisional press-kit figures. AC 11 kW standard / 22 kW optional still to confirm against the Spanish price list."
+				},
+				{
+					"id": "glc-300e",
+					"name": "GLC 300 e 4MATIC (plug-in hybrid)",
+					"kind": "phev",
+					"usableKwh": 25.3,
+					"grossKwh": 31.2,
+					"wltpKm": 128,
+					"dcKw": 60,
+					"acKw": 11,
+					"connectors": ["TYPE2", "CCS2"],
+					"source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/glc/254/341602/",
+					"notes": "ADAC figures for the GLC Coupe 300 e (06/25 on); the SUV shares the battery and charger. DC 60 kW is an option: most cars charge on AC Type 2."
+				},
+				{
+					"id": "glc-400e",
+					"name": "GLC 400 e 4MATIC (plug-in hybrid)",
+					"kind": "phev",
+					"usableKwh": 25.3,
+					"grossKwh": 31.2,
+					"wltpKm": null,
+					"wltpNote": "100+ km",
+					"dcKw": 60,
+					"acKw": 11,
+					"connectors": ["TYPE2", "CCS2"],
+					"source": "https://insideevs.de/news/589436/mercees-glc-300e-400e-pluginhybride/",
+					"notes": "Same 31.2 kWh gross battery as the 300 e. Mercedes quotes 100+ km electric range; exact WLTP figure pending."
+				}
+			]
+		},
+		{
+			"id": "model3",
+			"name": "Tesla Model 3",
+			"body": "model3",
+			"personality": { "es": "El sabelotodo elegante.", "en": "The sleek know-it-all." },
+			"colors": ["#f4f5f2", "#16181d", "#a7aeb8", "#2b55c4", "#b3202e"],
+			"defaultColor": "#f4f5f2",
+			"variants": [
+				{
+					"id": "model3-rwd",
+					"name": "Model 3 RWD (Highland)",
+					"kind": "bev",
+					"usableKwh": 60,
+					"wltpKm": 534,
+					"dcKw": 175,
+					"acKw": 11,
+					"connectors": ["CCS2", "TYPE2"],
+					"source": "https://ev-database.org/car/3403/Tesla-Model-3-RWD"
+				},
+				{
+					"id": "model3-lr-rwd",
+					"name": "Model 3 Long Range RWD (Highland)",
+					"kind": "bev",
+					"usableKwh": 79,
+					"wltpKm": 750,
+					"dcKw": 250,
+					"acKw": 11,
+					"connectors": ["CCS2", "TYPE2"],
+					"source": "https://ev-database.org/car/3330/Tesla-Model-3-Long-Range-RWD"
+				}
+			]
+		},
+		{
+			"id": "born",
+			"name": "Cupra Born",
+			"body": "born",
+			"personality": { "es": "El español con actitud.", "en": "The Spanish one with attitude." },
+			"colors": ["#8a8f96", "#b4703f", "#1e2226", "#e9e9e6", "#2c4a5a"],
+			"defaultColor": "#8a8f96",
+			"variants": [
+				{
+					"id": "born-79",
+					"name": "Born 170 kW, 79 kWh",
+					"kind": "bev",
+					"usableKwh": 79,
+					"wltpKm": 559,
+					"dcKw": 185,
+					"acKw": 11,
+					"connectors": ["CCS2", "TYPE2"],
+					"source": "https://ev-database.org/car/3263/CUPRA-Born-170-kW---79-kWh"
+				}
+			]
+		},
+		{
+			"id": "id3",
+			"name": "Volkswagen ID.3",
+			"body": "id3",
+			"personality": { "es": "El niño alegre de ciudad.", "en": "The cheerful city kid." },
+			"colors": ["#b8d433", "#f2f2ee", "#3b6fd1", "#30343b", "#d9d2c3"],
+			"defaultColor": "#b8d433",
+			"variants": [
+				{
+					"id": "id3-pro",
+					"name": "ID.3 Pro, 59 kWh",
+					"kind": "bev",
+					"usableKwh": 59,
+					"wltpKm": 434,
+					"dcKw": 165,
+					"acKw": 11,
+					"connectors": ["CCS2", "TYPE2"],
+					"source": "https://ev-database.org/car/2213/Volkswagen-ID3-Pro"
+				},
+				{
+					"id": "id3-pro-s",
+					"name": "ID.3 Pro S, 77 kWh",
+					"kind": "bev",
+					"usableKwh": 77,
+					"wltpKm": 559,
+					"dcKw": 175,
+					"acKw": 11,
+					"connectors": ["CCS2", "TYPE2"],
+					"source": "https://ev-database.org/car/2210/Volkswagen-ID3-Pro-S"
+				}
+			]
+		}
+	]
+}
