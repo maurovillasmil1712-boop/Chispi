@@ -29,3 +29,5 @@ vite.config.ts.timestamp-*
 static/vendor/
 .shots/
 .sync/
+!.env.app
+/build-app

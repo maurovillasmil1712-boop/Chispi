@@ -2,6 +2,7 @@
 // so both headlights read as eyes on the front fascia. No badges, no logos:
 // each car is recognisable by proportion and silhouette only.
 import type { BodyId } from './index';
+import { makeBody } from './shape';
 
 export interface Eye {
 	x: number;
@@ -19,12 +20,15 @@ export interface BodyDef {
 	wheels: { x: number; y: number; r: number }[];
 	eyeNear: Eye;
 	eyeFar: Eye;
-	brow?: 'smug' | 'sharp' | 'soft' | 'calm';
+	eyeShape?: 'round' | 'square';
+	brow?: 'smug' | 'sharp' | 'soft' | 'calm' | 'flat';
 	mouth: string; // grille or mouth path
 	mouthFill?: boolean;
 	lightbar?: string; // path between the headlights
+	grilleDots?: { x: number; y: number }; // where the EQ light dots sit on the grille
 	port: { x: number; y: number }; // charge port, where the cable plugs in
 	groundY: number;
+	beltY?: number; // bottom edge of the side windows
 }
 
 export const BODIES: Record<BodyId, BodyDef> = {
@@ -93,8 +97,45 @@ export const BODIES: Record<BodyId, BodyDef> = {
 		eyeFar: { x: 230, y: 89, rx: 7, ry: 13 },
 		brow: 'soft',
 		mouth: 'M214,109 Q223,118 232,108',
-		lightbar: 'M224,90 L223,90',
+		lightbar: 'M203,107 Q220,109 232.8,104.5',
 		port: { x: 26, y: 86 },
 		groundY: 141
-	}
+	},
+
+	// ---- The rest of the cast, built from the shape kit (shape.ts) ----
+
+	// Tesla Model Y: the family planner. Tall smooth crossover, roof sloping all the way back.
+	modely: makeBody({ nose: 244, base: 118, wheelR: 23, wheels: [64, 192], hoodY: 82, cowl: [186, 73], roofFront: [150, 37], roofBack: [96, 39], tailTop: [22, 70], belt: 72, bPillar: 122, eyeAspect: 0.8, brow: 'soft', mouth: 'smile' }),
+	// VW ID.4: the big-brother SUV. Upright, long roof, light strip across the face.
+	id4: makeBody({ nose: 240, base: 118, wheelR: 24, wheels: [64, 186], hoodY: 76, cowl: [196, 70], roofFront: [164, 35], roofBack: [44, 36], tailTop: [20, 52], belt: 68, bPillar: 116, lightbar: true, brow: 'soft', mouth: 'smile' }),
+	// Hyundai Ioniq 5: the retro-pixel geek. Boxy hatch, square pixel headlights.
+	ioniq5: makeBody({ nose: 238, base: 119, wheelR: 23, wheels: [60, 190], hoodY: 80, cowl: [198, 74], roofFront: [172, 38], roofBack: [36, 38], tailTop: [17, 54], belt: 70, bPillar: 118, eyeShape: 'square', eyeScale: 0.86, brow: 'flat', mouth: 'flat' }),
+	// Kia EV6: the sporty sprinter. Low crossover with a fast rear.
+	ev6: makeBody({ nose: 244, base: 118, wheelR: 23, wheels: [62, 190], hoodY: 84, cowl: [192, 76], roofFront: [152, 44], roofBack: [86, 46], tailTop: [20, 66], belt: 76, bPillar: 120, eyeAspect: 0.78, brow: 'sharp', mouth: 'grin' }),
+	// BMW i4: the smooth cruiser. Long four-door coupe.
+	i4: makeBody({ nose: 246, base: 120, wheelR: 21, wheels: [64, 192], hoodY: 86, cowl: [196, 80], roofFront: [158, 48], roofBack: [104, 48], tailTop: [18, 78], belt: 80, bPillar: 126, eyeAspect: 0.82, brow: 'calm', mouth: 'smile' }),
+	// BMW iX: the tall, serious one. Big upright SUV, straight brows, big grille.
+	ix: makeBody({ nose: 244, base: 116, wheelR: 25, wheels: [66, 192], hoodY: 70, cowl: [202, 65], roofFront: [174, 31], roofBack: [38, 31], tailTop: [16, 46], belt: 64, bPillar: 120, eyeAspect: 0.72, brow: 'flat', mouth: 'grille' }),
+	// Renault 5: the tiny retro star. Short and tall, big round eyes.
+	r5: makeBody({ tail: 28, nose: 222, base: 119, wheelR: 22, wheels: [68, 180], hoodY: 80, cowl: [194, 74], roofFront: [170, 40], roofBack: [52, 40], tailTop: [30, 56], belt: 72, bPillar: 122, eyeScale: 1.08, eyeAspect: 1.05, brow: 'soft', mouth: 'smile' }),
+	// MG4: the budget hero. Sporty low hatch, a cheeky sharp brow.
+	mg4: makeBody({ nose: 238, base: 119, wheelR: 22, wheels: [62, 184], hoodY: 82, cowl: [190, 74], roofFront: [160, 40], roofBack: [60, 42], tailTop: [18, 60], belt: 74, bPillar: 118, eyeAspect: 0.8, brow: 'sharp', mouth: 'smile' }),
+	// BYD Dolphin: the bubbly one. Round tall hatch, big eyes, big grin.
+	dolphin: makeBody({ tail: 18, nose: 232, base: 119, wheelR: 22, wheels: [62, 182], hoodY: 80, cowl: [190, 74], roofFront: [164, 37], roofBack: [52, 37], tailTop: [20, 58], belt: 72, bPillar: 118, eyeScale: 1.06, brow: 'soft', mouth: 'grin' }),
+	// BYD Seal: the sleek swimmer. Low fastback saloon.
+	seal: makeBody({ nose: 246, base: 120, wheelR: 21, wheels: [64, 192], hoodY: 88, cowl: [194, 82], roofFront: [156, 49], roofBack: [106, 49], tailTop: [18, 80], belt: 82, bPillar: 126, eyeAspect: 0.75, brow: 'sharp', mouth: 'smile' }),
+	// Polestar 2: the minimalist. Raised fastback, flat brows, flat mouth.
+	polestar2: makeBody({ nose: 242, base: 119, wheelR: 22, wheels: [62, 188], hoodY: 84, cowl: [194, 78], roofFront: [158, 42], roofBack: [94, 44], tailTop: [18, 72], belt: 76, bPillar: 120, eyeAspect: 0.85, brow: 'flat', mouth: 'flat' }),
+	// Porsche Taycan: the show-off. Very low, very long, smug lids.
+	taycan: makeBody({ nose: 248, base: 121, wheelR: 22, wheels: [62, 196], hoodY: 89, cowl: [190, 85], roofFront: [152, 55], roofBack: [108, 55], tailTop: [16, 84], belt: 87, bPillar: 128, eyeScale: 0.8, eyeAspect: 0.82, brow: 'smug', mouth: 'grin' }),
+	// Mercedes EQA: GLC's little cousin. Compact SUV with the EQ light strip.
+	eqa: makeBody({ nose: 238, base: 118, wheelR: 22, wheels: [62, 184], hoodY: 76, cowl: [194, 70], roofFront: [164, 37], roofBack: [50, 39], tailTop: [18, 58], belt: 70, bPillar: 116, lightbar: true, brow: 'calm', mouth: 'grille' }),
+	// Mercedes EQB: the boxy cousin with seven seats.
+	eqb: makeBody({ nose: 240, base: 117, wheelR: 23, wheels: [64, 188], hoodY: 74, cowl: [198, 68], roofFront: [168, 33], roofBack: [28, 33], tailTop: [16, 44], belt: 66, bPillar: 116, lightbar: true, brow: 'calm', mouth: 'grille' }),
+	// Mercedes EQE: the cab-forward cousin. Short bonnet, one long arc.
+	eqe: makeBody({ nose: 244, base: 120, wheelR: 21, wheels: [62, 194], hoodY: 86, cowl: [206, 80], roofFront: [166, 46], roofBack: [98, 46], tailTop: [18, 80], belt: 80, bPillar: 128, lightbar: true, eyeAspect: 0.8, brow: 'calm', mouth: 'smile' }),
+	// Mercedes EQS: the eldest cousin. The longest arc of the family.
+	eqs: makeBody({ tail: 10, nose: 248, base: 120, wheelR: 22, wheels: [60, 198], hoodY: 86, cowl: [210, 80], roofFront: [170, 45], roofBack: [94, 45], tailTop: [14, 82], belt: 80, bPillar: 128, lightbar: true, eyeAspect: 0.8, brow: 'calm', mouth: 'grille' }),
+	// Any other EV: a blank-slate cute hatchback.
+	generic: makeBody({ tail: 24, nose: 226, base: 119, wheelR: 22, wheels: [64, 184], hoodY: 80, cowl: [192, 74], roofFront: [166, 38], roofBack: [50, 38], tailTop: [26, 56], belt: 72, bPillar: 120, brow: 'soft', mouth: 'smile' })
 };

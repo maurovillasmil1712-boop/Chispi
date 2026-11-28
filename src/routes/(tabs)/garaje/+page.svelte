@@ -5,8 +5,8 @@
 	import Chispi from '#lib/chispi/Chispi.svelte';
 	import Icon from '#lib/components/Icon.svelte';
 	import { garage, currentModel, currentVariant, chooseModel } from '#lib/stores/garage.svelte';
-	import { minutesToCharge, rangeKm } from '#lib/cars';
-	import { t } from '#lib/i18n/index.svelte';
+	import { minutesToCharge, rangeKm, modelName, eqFace } from '#lib/cars';
+	import { t, i18n } from '#lib/i18n/index.svelte';
 
 	const model = $derived(currentModel());
 	const variant = $derived(currentVariant());
@@ -36,10 +36,10 @@
 <!-- The car -->
 <section class="stage relative overflow-hidden rounded-[32px] bg-surface-2 px-4 pt-8 pb-5">
 	<div class="grid place-items-center">
-		<CarCharacter body={model.body} color={garage.color} {mood} width={320} label={model.name} glowGrille={variant.id.includes('-eq')} />
+		<CarCharacter body={model.body} color={garage.color} {mood} width={320} label={modelName(model, i18n.locale)} glowGrille={eqFace(model, variant)} />
 	</div>
 	<div class="mt-4">
-		<h2 class="text-[28px]">{model.name}</h2>
+		<h2 class="text-[28px]">{modelName(model, i18n.locale)}</h2>
 		<p class="text-[15px] text-ink-2">{variant.name}</p>
 		<div class="mt-3 flex gap-2">
 			{#each model.colors as col (col)}
@@ -103,7 +103,11 @@
 		<div class="col-span-2 rounded-2xl bg-surface p-3"><dt class="text-[13px] text-ink-2">{t('garage.ports')}</dt><dd class="font-semibold">{variant.connectors.map((c) => t(`connectors.${c}`)).join(' · ')}</dd></div>
 	</dl>
 	{#if variant.notes}<p class="mt-3 text-[13px] text-ink-2">{variant.notes}</p>{/if}
-	<a class="mt-2 inline-flex items-center gap-1 text-[14px] font-semibold underline" href={variant.source} target="_blank" rel="noopener">{t('garage.source')}: {new URL(variant.source).hostname}</a>
+	{#if variant.source}
+		<a class="mt-2 inline-flex items-center gap-1 text-[14px] font-semibold underline" href={variant.source} target="_blank" rel="noopener">{t('garage.source')}: {new URL(variant.source).hostname}</a>
+	{:else}
+		<p class="mt-2 text-[14px] font-semibold text-ink-2">{t('garage.typicalValues')}</p>
+	{/if}
 </section>
 
 <dialog bind:this={picker} class="picker m-0 mt-auto w-full max-w-none bg-transparent p-0 sm:mx-auto sm:max-w-xl" aria-label={t('garage.changeCar')}>

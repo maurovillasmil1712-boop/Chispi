@@ -131,6 +131,12 @@
 	color: #fff;
 	--ring: var(--busy);
 }
+.pm.live-broken {
+	background: var(--offline);
+	color: #fff;
+	--ring: var(--offline);
+	opacity: 0.9;
+}
 .pm:hover {
 	transform: scale(1.1);
 }
@@ -199,4 +205,26 @@
 	border-radius: 999px;
 	background: rgba(59, 130, 246, 0.25);
 	animation: free-pulse 2.4s ease-out infinite;
+}
+
+/* A cluster holding chargers that someone reported free shows a mint count at its edge. */
+.cm {
+	position: relative;
+}
+.cm .free-dot {
+	position: absolute;
+	top: -5px;
+	right: -5px;
+	min-width: 19px;
+	height: 19px;
+	padding: 0 5px;
+	display: grid;
+	place-items: center;
+	border-radius: 999px;
+	background: var(--free);
+	color: #053d29;
+	font-size: 11px;
+	line-height: 1;
+	letter-spacing: 0;
+	box-shadow: 0 0 0 2px var(--surface);
 }

@@ -43,6 +43,12 @@ Spain already collects the data we need. Since April 2025, Red Eléctrica's **RE
 - Free and busy marker styles and the "charger freed" moment already exist, driven by `live`. Only the dev simulation triggers them now, labelled "Simulación".
 - Watches (Phase 2) will store charger IDs and rules in D1. A small Worker cron compares the latest status per watched charger and sends Web Push when one flips from busy to free. That check is cheap enough for the free 10 ms CPU limit; the heavy daily import stays on GitHub Actions.
 
+## What Phase 3 shipped
+
+- Community check-ins (candidate 5) are live in the app: "Acabo de enchufar" marks a charger busy for 45 minutes, "Me acabo de ir" marks it free for 20 minutes, "No funciona" marks it broken for 24 hours. Each status names its source ("un conductor de Chispi"), its age, its expiry and how many drivers confirmed it.
+- A free report at a charger that wasn't free already triggers the alerts described in the README. The cron in `src/routes/api/cron/tick/+server.ts` keeps an empty `FEEDS` list in `src/lib/server/live.ts`, ready for a licensed feed.
+- Nothing scrapes REVE or any operator. The open questions below still stand.
+
 ## Open questions
 
 1. Will REE license REVE's live data for reuse, and on what terms?

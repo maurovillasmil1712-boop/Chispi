@@ -10,6 +10,7 @@
 	import CarCharacter from '#lib/cars/CarCharacter.svelte';
 	import type { BodyId } from '#lib/cars';
 	import { reducedMotion } from '#lib/stores/settings.svelte';
+	import { t } from '#lib/i18n/index.svelte';
 
 	interface Props {
 		chargers: MapCharger[];
@@ -29,7 +30,7 @@
 	let el: HTMLDivElement;
 	let map: MlMap | undefined;
 	let ready = $state(false);
-	let index: Supercluster<{ i: number }> | null = null;
+	let index: Supercluster<{ i: number; free: number }, { free: number }> | null = null;
 	const markers = new Map<string, { m: Marker; el: HTMLElement }>();
 	let userMarker: Marker | null = null;
 	let userCar: Record<string, unknown> | null = null;
@@ -112,11 +113,20 @@
 	// Rebuild the cluster index whenever the filtered set changes.
 	$effect(() => {
 		const list = chargers;
-		index = new Supercluster<{ i: number }>({ radius: 70, maxZoom: 15, minPoints: 3 });
+		// Clusters count the chargers a driver reported free, so a free one never hides inside a bubble.
+		index = new Supercluster<{ i: number; free: number }, { free: number }>({
+			radius: 70,
+			maxZoom: 15,
+			minPoints: 3,
+			map: (p) => ({ free: p.free }),
+			reduce: (acc, p) => {
+				acc.free += p.free;
+			}
+		});
 		index.load(
 			list.map((c, i) => ({
 				type: 'Feature' as const,
-				properties: { i },
+				properties: { i, free: c.live === 'free' ? 1 : 0 },
 				geometry: { type: 'Point' as const, coordinates: [c.lng, c.lat] }
 			}))
 		);
@@ -175,9 +185,9 @@
 		const animate = !reducedMotion();
 		for (const f of features) {
 			const [lng, lat] = f.geometry.coordinates as [number, number];
-			const props = f.properties as { cluster?: boolean; cluster_id?: number; point_count?: number; i?: number };
+			const props = f.properties as { cluster?: boolean; cluster_id?: number; point_count?: number; i?: number; free?: number };
 			let key: string;
-			if (props.cluster) key = `c:${zoom}:${props.cluster_id}`;
+			if (props.cluster) key = `c:${zoom}:${props.cluster_id}:${props.free ? 'f' : ''}`;
 			else key = `p:${chargers[props.i!]?.id}`;
 			seen.add(key);
 			if (markers.has(key) && !rebuild) continue;
@@ -189,7 +199,7 @@
 				}
 				continue;
 			}
-			const node = props.cluster ? clusterNode(props.cluster_id!, props.point_count!, lng, lat) : pointNode(chargers[props.i!]);
+			const node = props.cluster ? clusterNode(props.cluster_id!, props.point_count!, lng, lat, props.free ?? 0) : pointNode(chargers[props.i!]);
 			if (animate) {
 				node.classList.add('pop');
 				node.style.animationDelay = `${Math.min(fresh * 14, 420)}ms`;
@@ -208,13 +218,19 @@
 		}
 	}
 
-	function clusterNode(id: number, count: number, lng: number, lat: number) {
+	function clusterNode(id: number, count: number, lng: number, lat: number, free = 0) {
 		const b = document.createElement('button');
-		b.className = 'cm';
+		b.className = free ? 'cm has-free' : 'cm';
 		const s = Math.round(30 + Math.log10(count) * 11);
 		b.style.setProperty('--s', `${s}px`);
 		b.textContent = count >= 1000 ? `${(count / 1000).toFixed(count >= 10000 ? 0 : 1)}k` : String(count);
-		b.setAttribute('aria-label', `${count}`);
+		if (free) {
+			const dot = document.createElement('span');
+			dot.className = 'free-dot';
+			dot.textContent = String(free);
+			b.appendChild(dot);
+		}
+		b.setAttribute('aria-label', free ? `${count}, ${t('map.clusterFree', { n: free })}` : `${count}`);
 		b.addEventListener('click', (e) => {
 			e.stopPropagation();
 			const z = index ? Math.min(index.getClusterExpansionZoom(id), 17) : map!.getZoom() + 2;

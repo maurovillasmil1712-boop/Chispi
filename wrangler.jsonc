@@ -1,5 +1,5 @@
 // Cloudflare config for the Chispi web app (SvelteKit on Workers + static assets).
-// Create the D1 database once, then paste its id below (see README "Deploy"):
+// The D1 database already exists (created 2026-11-28). For a new account, create one and paste its id below:
 //   npx wrangler d1 create chispi
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
@@ -15,9 +15,11 @@
 		{
 			"binding": "DB",
 			"database_name": "chispi",
-			"database_id": "00000000-0000-0000-0000-000000000000",
+			"database_id": "0d1bcbdb-a8b4-4c9f-88f7-c99b825c6191",
 			"migrations_dir": "migrations"
 		}
 	],
+	// Every 2 minutes the Worker sends queued alerts and tidies up (scripts/add-cron.mjs adds the handler).
+	"triggers": { "crons": ["*/2 * * * *"] },
 	"observability": { "enabled": true }
 }
