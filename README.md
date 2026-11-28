@@ -2,7 +2,7 @@
 
 Chispi helps EV drivers in Spain find public chargers and pings you when a charger you watch frees up. It's a PWA in Spanish by default, with an English toggle, guided by Chispi the spark and your own cartoon car. A Capacitor wrapper turns the same code into iOS and Android apps.
 
-Live at **chispiapp.com** once deployed. Everything below runs locally today.
+Live at **[chispiapp.com](https://chispiapp.com)** since 28 November 2026.
 
 ## What it does
 
@@ -97,7 +97,9 @@ npm run build:app   # static build for the native apps, in build-app/
 
 ## Deploy to Cloudflare
 
-Nothing below has run yet. Each step creates or changes something on your Cloudflare, GitHub, Resend or Firebase account, so we'll do it together after you approve.
+Steps 1 to 6 ran on 28 November 2026: the D1 database lives in Western Europe, both migrations are applied, and the Worker serves chispiapp.com with the 2-minute cron. The charger table in D1 is still empty, so detail pages read the static shards. Step 7 hasn't run yet. Each step creates or changes something on your Cloudflare, GitHub, Resend or Firebase account, so we do them together after you approve.
+
+Before you add the GitHub secrets in step 7, merge `phases-2-4` into `main`: the refresh workflow redeploys `main`, and an older `main` would replace the live alerts code.
 
 1. Log in: `npx wrangler login`
 2. Create the database: `npx wrangler d1 create chispi`, then paste the `database_id` it prints into `wrangler.jsonc` (replace the zeros).
