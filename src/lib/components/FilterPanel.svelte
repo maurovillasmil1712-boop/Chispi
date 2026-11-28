@@ -67,7 +67,7 @@
 					<span class="block font-semibold">{t('filters.freeOnly')}</span>
 					<span class="block text-[14px] text-ink-2">{t('filters.freeOnlyNote')}</span>
 				</span>
-				<SparkToggle checked={false} disabled label={t('filters.freeOnly')} />
+				<SparkToggle bind:checked={filters.freeOnly} label={t('filters.freeOnly')} />
 			</div>
 
 			<h3 class="mt-6 mb-2 text-[17px] font-semibold">{t('filters.operator')}</h3>

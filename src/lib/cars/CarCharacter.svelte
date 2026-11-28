@@ -20,6 +20,8 @@
 	const n = $derived(b.eyeNear);
 	const f = $derived(b.eyeFar);
 	const uid = Math.random().toString(36).slice(2, 8);
+	const belt = $derived(b.beltY ?? 70);
+	const dots = $derived(b.grilleDots ?? { x: 226, y: 108 });
 
 	// Light paint (white, silver, yellow) needs a darker window/outline balance.
 	function luminance(hex: string) {
@@ -47,6 +49,9 @@
 >
 	<defs>
 		<clipPath id="clip-{uid}"><path d={b.path} /></clipPath>
+		<clipPath id="win-{uid}">
+			{#each b.windows as w (w)}<path d={w} />{/each}
+		</clipPath>
 		<radialGradient id="beam-{uid}">
 			<stop offset="0" stop-color="#fff3b0" stop-opacity="0.9" />
 			<stop offset="1" stop-color="#fff3b0" stop-opacity="0" />
@@ -107,20 +112,17 @@
 			{#each b.windows as w (w)}
 				<path d={w} fill={light ? '#26324f' : '#2b3858'} stroke={outline} stroke-width="3" stroke-linejoin="round" />
 			{/each}
-			<!-- Window shine -->
-			<g clip-path="url(#clip-{uid})" opacity="0.55">
-				{#each b.windows as w (w)}
-					<path d={w} fill="none" />
-				{/each}
-				<path d="M60,66 L84,40 L96,40 L72,66 Z" fill="#9fb4e0" opacity="0.5" />
-				<path d="M140,66 L160,42 L166,42 L146,66 Z" fill="#9fb4e0" opacity="0.4" />
+			<!-- Window shine, kept inside the glass -->
+			<g clip-path="url(#win-{uid})" opacity="0.55">
+				<path d="M{b.wheels[0].x - 6},{belt} L{b.wheels[0].x + 22},20 L{b.wheels[0].x + 34},20 L{b.wheels[0].x + 6},{belt} Z" fill="#9fb4e0" opacity="0.5" />
+				<path d="M{b.wheels[1].x - 50},{belt} L{b.wheels[1].x - 26},20 L{b.wheels[1].x - 20},20 L{b.wheels[1].x - 44},{belt} Z" fill="#9fb4e0" opacity="0.4" />
 			</g>
 			{#if b.pillar}<path d={b.pillar} fill={b.accentColor} stroke={outline} stroke-width="2.5" stroke-linejoin="round" />{/if}
 			<path d={b.path} fill="none" stroke={outline} stroke-width="3.5" stroke-linejoin="round" />
 
 			<!-- Door line and handle -->
-			<path d="M{b.wheels[0].x + 46},{b.wheels[0].y - 6} L{b.wheels[0].x + 46},74" stroke={outline} stroke-width="2" opacity="0.35" />
-			<rect x={b.wheels[0].x + 54} y={b.wheels[0].y - 36} width="14" height="4" rx="2" fill={outline} opacity="0.35" />
+			<path d="M{b.wheels[0].x + 46},{b.wheels[0].y - 6} L{b.wheels[0].x + 46},{belt + 2}" stroke={outline} stroke-width="2" opacity="0.35" />
+			<rect x={b.wheels[0].x + 54} y={belt + 9} width="14" height="4" rx="2" fill={outline} opacity="0.35" />
 
 			<!-- Face -->
 			<g class="face">
@@ -128,7 +130,7 @@
 					<path d={b.mouth} fill="#2b3858" stroke={outline} stroke-width="2.5" stroke-linejoin="round" />
 					<g class="grille-dots">
 						{#each [0, 1, 2, 3] as i (i)}
-							<circle cx={226 + i * 4.5} cy="108" r="1.3" fill="#bfe6ff" />
+							<circle cx={dots.x + i * 4.5} cy={dots.y} r="1.3" fill="#bfe6ff" />
 						{/each}
 					</g>
 				{:else if b.mouthFill}
@@ -138,7 +140,8 @@
 				{/if}
 
 				{#if b.lightbar}
-					<path d={b.lightbar} stroke="#fff6c8" stroke-width="3" stroke-linecap="round" />
+					<path d={b.lightbar} fill="none" stroke={outline} stroke-width="5.5" stroke-linecap="round" />
+					<path class="strip" d={b.lightbar} fill="none" stroke="#fff6c8" stroke-width="2.5" stroke-linecap="round" />
 				{/if}
 
 				<!-- Headlight beams (happy) -->
@@ -149,13 +152,24 @@
 
 				{#each [b.eyeNear, b.eyeFar] as e, i (i)}
 					<g class="eye" style="transform-origin:{e.x}px {e.y}px">
-						<ellipse cx={e.x} cy={e.y} rx={e.rx} ry={e.ry} fill="#fffdf2" stroke={outline} stroke-width="2.5" />
-						<ellipse class="pupil" cx={e.x + e.rx * 0.22} cy={e.y + e.ry * 0.12} rx={e.rx * 0.5} ry={e.ry * 0.58} fill="#1b2440" />
-						<circle cx={e.x + e.rx * 0.38} cy={e.y - e.ry * 0.22} r={Math.max(1.2, e.rx * 0.2)} fill="#fff" />
+						{#if b.eyeShape === 'square'}
+							<!-- Pixel headlights: the geek's square eyes -->
+							<rect x={e.x - e.rx} y={e.y - e.ry} width={e.rx * 2} height={e.ry * 2} rx={e.rx * 0.28} fill="#fffdf2" stroke={outline} stroke-width="2.5" />
+							<rect class="pupil" x={e.x - e.rx * 0.28} y={e.y - e.ry * 0.42} width={e.rx * 1} height={e.ry * 1.1} rx={e.rx * 0.12} fill="#1b2440" />
+							<rect x={e.x + e.rx * 0.2} y={e.y - e.ry * 0.36} width={Math.max(2, e.rx * 0.3)} height={Math.max(2, e.rx * 0.3)} fill="#fff" />
+						{:else}
+							<ellipse cx={e.x} cy={e.y} rx={e.rx} ry={e.ry} fill="#fffdf2" stroke={outline} stroke-width="2.5" />
+							<ellipse class="pupil" cx={e.x + e.rx * 0.22} cy={e.y + e.ry * 0.12} rx={e.rx * 0.5} ry={e.ry * 0.58} fill="#1b2440" />
+							<circle cx={e.x + e.rx * 0.38} cy={e.y - e.ry * 0.22} r={Math.max(1.2, e.rx * 0.2)} fill="#fff" />
+						{/if}
 					</g>
 					<!-- Closed eye (sleeping) -->
 					<g class="closed" opacity="0">
-						<ellipse cx={e.x} cy={e.y} rx={e.rx} ry={e.ry} fill="#e9e3c9" stroke={outline} stroke-width="2.5" />
+						{#if b.eyeShape === 'square'}
+							<rect x={e.x - e.rx} y={e.y - e.ry} width={e.rx * 2} height={e.ry * 2} rx={e.rx * 0.28} fill="#e9e3c9" stroke={outline} stroke-width="2.5" />
+						{:else}
+							<ellipse cx={e.x} cy={e.y} rx={e.rx} ry={e.ry} fill="#e9e3c9" stroke={outline} stroke-width="2.5" />
+						{/if}
 						<path d="M{e.x - e.rx * 0.75},{e.y} Q{e.x},{e.y + e.ry * 0.6} {e.x + e.rx * 0.75},{e.y}" fill="none" stroke={outline} stroke-width="2.5" stroke-linecap="round" />
 					</g>
 				{/each}
@@ -163,13 +177,16 @@
 				<!-- Brows give each car its personality -->
 				{#if b.brow === 'smug'}
 					<!-- Half-lowered lids: the know-it-all look -->
-					<path d="M{n.x - n.rx - 1},{n.y - n.ry - 1} H{n.x + n.rx + 1} V{n.y - n.ry * 0.25} Q{n.x},{n.y + n.ry * 0.05} {n.x - n.rx - 1},{n.y - n.ry * 0.25} Z" fill={color} />
+					<path d="M{n.x - n.rx - 1},{n.y - n.ry - 1} H{n.x + n.rx + 1} V{n.y - n.ry * 0.25} Q{n.x},{n.y + n.ry * 0.05} {n.x - n.rx - 1},{n.y - n.ry * 0.25} Z" fill={color} clip-path="url(#clip-{uid})" />
 					<path d="M{n.x - n.rx},{n.y - n.ry * 0.25} Q{n.x},{n.y + n.ry * 0.05} {n.x + n.rx},{n.y - n.ry * 0.25}" fill="none" stroke={outline} stroke-width="2.5" stroke-linecap="round" />
-					<path d="M{f.x - f.rx - 1},{f.y - f.ry - 1} H{f.x + f.rx + 1} V{f.y - f.ry * 0.25} Q{f.x},{f.y} {f.x - f.rx - 1},{f.y - f.ry * 0.25} Z" fill={color} />
+					<path d="M{f.x - f.rx - 1},{f.y - f.ry - 1} H{f.x + f.rx + 1} V{f.y - f.ry * 0.25} Q{f.x},{f.y} {f.x - f.rx - 1},{f.y - f.ry * 0.25} Z" fill={color} clip-path="url(#clip-{uid})" />
 					<path d="M{f.x - f.rx},{f.y - f.ry * 0.25} Q{f.x},{f.y} {f.x + f.rx},{f.y - f.ry * 0.25}" fill="none" stroke={outline} stroke-width="2" stroke-linecap="round" />
 				{:else if b.brow === 'sharp'}
 					<path d="M{n.x - n.rx},{n.y - n.ry - 6} L{n.x + n.rx},{n.y - n.ry + 1}" stroke={outline} stroke-width="4" stroke-linecap="round" />
 					<path d="M{f.x - f.rx},{f.y - f.ry - 3} L{f.x + f.rx},{f.y - f.ry + 1}" stroke={outline} stroke-width="3.5" stroke-linecap="round" />
+				{:else if b.brow === 'flat'}
+					<path d="M{n.x - n.rx * 0.8},{n.y - n.ry - 5} L{n.x + n.rx * 0.8},{n.y - n.ry - 5}" stroke={outline} stroke-width="3.5" stroke-linecap="round" />
+					<path d="M{f.x - f.rx * 0.8},{f.y - f.ry - 4} L{f.x + f.rx * 0.8},{f.y - f.ry - 4}" stroke={outline} stroke-width="3" stroke-linecap="round" />
 				{:else if b.brow === 'calm'}
 					<path d="M{n.x - n.rx * 0.7},{n.y - n.ry - 5} Q{n.x},{n.y - n.ry - 8} {n.x + n.rx * 0.7},{n.y - n.ry - 5}" fill="none" stroke={outline} stroke-width="3" stroke-linecap="round" />
 				{:else}

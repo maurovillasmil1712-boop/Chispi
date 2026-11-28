@@ -19,5 +19,7 @@
 			"migrations_dir": "migrations"
 		}
 	],
+	// Every 2 minutes the Worker sends queued alerts and tidies up (scripts/add-cron.mjs adds the handler).
+	"triggers": { "crons": ["*/2 * * * *"] },
 	"observability": { "enabled": true }
 }

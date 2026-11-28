@@ -1,14 +1,23 @@
 {
 	"checkedAt": "2026-11-28",
-	"notes": "Specs gathered by web search on 2026-11-28. Each variant carries its own source URL. Figures marked 'provisional' come from pre-homologation press material and should be re-checked.",
+	"notes": "Specs gathered on 2026-11-28 from EV Database pages and manufacturer material. Each variant carries its own source URL. Where EV Database lists two WLTP figures we show the best one. Figures marked 'provisional' come from pre-homologation press material and should be re-checked. 'Other EV' uses typical values and has no source.",
 	"models": [
 		{
 			"id": "glc",
 			"name": "Mercedes GLC",
 			"body": "glc",
 			"hero": true,
-			"personality": { "es": "El tranquilo y elegante. Protagonista del garaje.", "en": "The calm, classy one. Hero of the garage." },
-			"colors": ["#1b1e25", "#c9ced6", "#f4f4f1", "#2f4d7a", "#7a1f2b"],
+			"personality": {
+				"es": "El tranquilo y elegante. Protagonista del garaje.",
+				"en": "The calm, classy one. Hero of the garage."
+			},
+			"colors": [
+				"#1b1e25",
+				"#c9ced6",
+				"#f4f4f1",
+				"#2f4d7a",
+				"#7a1f2b"
+			],
 			"defaultColor": "#1b1e25",
 			"askVariant": true,
 			"variants": [
@@ -21,7 +30,10 @@
 					"dcKw": 330,
 					"acKw": 11,
 					"acKwOptional": 22,
-					"connectors": ["CCS2", "TYPE2"],
+					"connectors": [
+						"CCS2",
+						"TYPE2"
+					],
 					"source": "https://media.mercedes-benz.com/en/press-kit/8fa9180e-edb4-4629-8c85-e2bc3c6e1468/article/c25c6609-7ee7-49f0-944f-f39a1f3b1141",
 					"notes": "94 kWh, up to 713 km and 330 kW are provisional press-kit figures. AC 11 kW standard / 22 kW optional still to confirm against the Spanish price list."
 				},
@@ -34,7 +46,10 @@
 					"wltpKm": 128,
 					"dcKw": 60,
 					"acKw": 11,
-					"connectors": ["TYPE2", "CCS2"],
+					"connectors": [
+						"TYPE2",
+						"CCS2"
+					],
 					"source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/glc/254/341602/",
 					"notes": "ADAC figures for the GLC Coupe 300 e (06/25 on); the SUV shares the battery and charger. DC 60 kW is an option: most cars charge on AC Type 2."
 				},
@@ -48,7 +63,10 @@
 					"wltpNote": "100+ km",
 					"dcKw": 60,
 					"acKw": 11,
-					"connectors": ["TYPE2", "CCS2"],
+					"connectors": [
+						"TYPE2",
+						"CCS2"
+					],
 					"source": "https://insideevs.de/news/589436/mercees-glc-300e-400e-pluginhybride/",
 					"notes": "Same 31.2 kWh gross battery as the 300 e. Mercedes quotes 100+ km electric range; exact WLTP figure pending."
 				}
@@ -58,8 +76,17 @@
 			"id": "model3",
 			"name": "Tesla Model 3",
 			"body": "model3",
-			"personality": { "es": "El sabelotodo elegante.", "en": "The sleek know-it-all." },
-			"colors": ["#f4f5f2", "#16181d", "#a7aeb8", "#2b55c4", "#b3202e"],
+			"personality": {
+				"es": "El sabelotodo elegante.",
+				"en": "The sleek know-it-all."
+			},
+			"colors": [
+				"#f4f5f2",
+				"#16181d",
+				"#a7aeb8",
+				"#2b55c4",
+				"#b3202e"
+			],
 			"defaultColor": "#f4f5f2",
 			"variants": [
 				{
@@ -70,7 +97,10 @@
 					"wltpKm": 534,
 					"dcKw": 175,
 					"acKw": 11,
-					"connectors": ["CCS2", "TYPE2"],
+					"connectors": [
+						"CCS2",
+						"TYPE2"
+					],
 					"source": "https://ev-database.org/car/3403/Tesla-Model-3-RWD"
 				},
 				{
@@ -81,7 +111,10 @@
 					"wltpKm": 750,
 					"dcKw": 250,
 					"acKw": 11,
-					"connectors": ["CCS2", "TYPE2"],
+					"connectors": [
+						"CCS2",
+						"TYPE2"
+					],
 					"source": "https://ev-database.org/car/3330/Tesla-Model-3-Long-Range-RWD"
 				}
 			]
@@ -90,8 +123,17 @@
 			"id": "born",
 			"name": "Cupra Born",
 			"body": "born",
-			"personality": { "es": "El español con actitud.", "en": "The Spanish one with attitude." },
-			"colors": ["#8a8f96", "#b4703f", "#1e2226", "#e9e9e6", "#2c4a5a"],
+			"personality": {
+				"es": "El español con actitud.",
+				"en": "The Spanish one with attitude."
+			},
+			"colors": [
+				"#8a8f96",
+				"#b4703f",
+				"#1e2226",
+				"#e9e9e6",
+				"#2c4a5a"
+			],
 			"defaultColor": "#8a8f96",
 			"variants": [
 				{
@@ -102,7 +144,10 @@
 					"wltpKm": 559,
 					"dcKw": 185,
 					"acKw": 11,
-					"connectors": ["CCS2", "TYPE2"],
+					"connectors": [
+						"CCS2",
+						"TYPE2"
+					],
 					"source": "https://ev-database.org/car/3263/CUPRA-Born-170-kW---79-kWh"
 				}
 			]
@@ -111,8 +156,17 @@
 			"id": "id3",
 			"name": "Volkswagen ID.3",
 			"body": "id3",
-			"personality": { "es": "El niño alegre de ciudad.", "en": "The cheerful city kid." },
-			"colors": ["#b8d433", "#f2f2ee", "#3b6fd1", "#30343b", "#d9d2c3"],
+			"personality": {
+				"es": "El niño alegre de ciudad.",
+				"en": "The cheerful city kid."
+			},
+			"colors": [
+				"#b8d433",
+				"#f2f2ee",
+				"#3b6fd1",
+				"#30343b",
+				"#d9d2c3"
+			],
 			"defaultColor": "#b8d433",
 			"variants": [
 				{
@@ -123,7 +177,10 @@
 					"wltpKm": 434,
 					"dcKw": 165,
 					"acKw": 11,
-					"connectors": ["CCS2", "TYPE2"],
+					"connectors": [
+						"CCS2",
+						"TYPE2"
+					],
 					"source": "https://ev-database.org/car/2213/Volkswagen-ID3-Pro"
 				},
 				{
@@ -134,10 +191,609 @@
 					"wltpKm": 559,
 					"dcKw": 175,
 					"acKw": 11,
-					"connectors": ["CCS2", "TYPE2"],
+					"connectors": [
+						"CCS2",
+						"TYPE2"
+					],
 					"source": "https://ev-database.org/car/2210/Volkswagen-ID3-Pro-S"
 				}
 			]
+		},
+		{
+			"id": "modely",
+			"name": "Tesla Model Y",
+			"body": "modely",
+			"personality": {
+				"es": "La planificadora de la familia.",
+				"en": "The family planner."
+			},
+			"colors": [
+				"#f2f1ec",
+				"#2b55c4",
+				"#16181d",
+				"#8e959e",
+				"#b3202e"
+			],
+			"defaultColor": "#f2f1ec",
+			"variants": [
+				{
+					"id": "modely-rwd",
+					"name": "Model Y RWD (Juniper)",
+					"kind": "bev",
+					"usableKwh": 60,
+					"wltpKm": 525,
+					"dcKw": 175,
+					"acKw": 11,
+					"connectors": [
+						"CCS2",
+						"TYPE2"
+					],
+					"source": "https://ev-database.org/car/3741/Tesla-Model-Y-RWD",
+					"notes": "EV Database lists two WLTP figures (best and worst trim); we show the best one."
+				},
+				{
+					"id": "modely-lr-rwd",
+					"name": "Model Y Long Range RWD (Juniper)",
+					"kind": "bev",
+					"usableKwh": 75,
+					"wltpKm": 622,
+					"dcKw": 250,
+					"acKw": 11,
+					"connectors": [
+						"CCS2",
+						"TYPE2"
+					],
+					"source": "https://ev-database.org/car/3120/Tesla-Model-Y-Long-Range-RWD"
+				}
+			]
+		},
+		{
+			"id": "id4",
+			"name": "Volkswagen ID.4",
+			"body": "id4",
+			"personality": {
+				"es": "El hermano mayor SUV.",
+				"en": "The big-brother SUV."
+			},
+			"colors": [
+				"#2f5fa8",
+				"#f1f2ef",
+				"#8e959e",
+				"#1b1e25",
+				"#5d7a5a"
+			],
+			"defaultColor": "#2f5fa8",
+			"variants": [
+				{
+					"id": "id4-pro",
+					"name": "ID.4 Pro 77 kWh (MY26)",
+					"kind": "bev",
+					"usableKwh": 77,
+					"wltpKm": 571,
+					"dcKw": 175,
+					"acKw": 11,
+					"connectors": [
+						"CCS2",
+						"TYPE2"
+					],
+					"source": "https://ev-database.org/imp/car/3250/Volkswagen-ID4-Pro",
+					"notes": "EV Database lists two WLTP figures (best and worst trim); we show the best one."
+				}
+			]
+		},
+		{
+			"id": "ioniq5",
+			"name": "Hyundai Ioniq 5",
+			"body": "ioniq5",
+			"personality": {
+				"es": "El friki retro de píxeles.",
+				"en": "The retro-pixel geek."
+			},
+			"colors": [
+				"#8d9196",
+				"#eceeec",
+				"#56634c",
+				"#2b4f7e",
+				"#1b1e25"
+			],
+			"defaultColor": "#8d9196",
+			"variants": [
+				{
+					"id": "ioniq5-84-rwd",
+					"name": "Ioniq 5 84 kWh RWD",
+					"kind": "bev",
+					"usableKwh": 80,
+					"wltpKm": 570,
+					"dcKw": 263,
+					"acKw": 11,
+					"connectors": [
+						"CCS2",
+						"TYPE2"
+					],
+					"source": "https://ev-database.org/car/2236/Hyundai-IONIQ-5-84-kWh-RWD",
+					"notes": "EV Database lists two WLTP figures (best and worst trim); we show the best one."
+				}
+			]
+		},
+		{
+			"id": "ev6",
+			"name": "Kia EV6",
+			"body": "ev6",
+			"personality": {
+				"es": "El velocista deportivo.",
+				"en": "The sporty sprinter."
+			},
+			"colors": [
+				"#b3202e",
+				"#f1f2ef",
+				"#8e959e",
+				"#1b1e25",
+				"#e0b13a"
+			],
+			"defaultColor": "#b3202e",
+			"variants": [
+				{
+					"id": "ev6-84-rwd",
+					"name": "EV6 84 kWh RWD (2024 facelift)",
+					"kind": "bev",
+					"usableKwh": 80,
+					"wltpKm": 582,
+					"dcKw": 263,
+					"acKw": 11,
+					"connectors": [
+						"CCS2",
+						"TYPE2"
+					],
+					"source": "https://ev-database.org/car/3028/Kia-EV6-Long-Range-2WD",
+					"notes": "EV Database lists two WLTP figures (best and worst trim); we show the best one."
+				}
+			]
+		},
+		{
+			"id": "i4",
+			"name": "BMW i4",
+			"body": "i4",
+			"personality": {
+				"es": "El crucero tranquilo.",
+				"en": "The smooth cruiser."
+			},
+			"colors": [
+				"#2c4f8c",
+				"#f1f2ef",
+				"#8e959e",
+				"#1b1e25",
+				"#7b2433"
+			],
+			"defaultColor": "#2c4f8c",
+			"variants": [
+				{
+					"id": "i4-edrive40",
+					"name": "i4 eDrive40 (2025)",
+					"kind": "bev",
+					"usableKwh": 81.3,
+					"wltpKm": 613,
+					"dcKw": 205,
+					"acKw": 11,
+					"connectors": [
+						"CCS2",
+						"TYPE2"
+					],
+					"source": "https://ev-database.org/car/3205/BMW-i4-eDrive40",
+					"notes": "EV Database lists two WLTP figures (best and worst trim); we show the best one."
+				}
+			]
+		},
+		{
+			"id": "ix",
+			"name": "BMW iX",
+			"body": "ix",
+			"personality": {
+				"es": "El alto y serio.",
+				"en": "The tall, serious one."
+			},
+			"colors": [
+				"#3b3f46",
+				"#c9ced6",
+				"#f1f2ef",
+				"#2c4f8c",
+				"#1b1e25"
+			],
+			"defaultColor": "#3b3f46",
+			"variants": [
+				{
+					"id": "ix-xdrive45",
+					"name": "iX xDrive45 (2025)",
+					"kind": "bev",
+					"usableKwh": 94.8,
+					"wltpKm": 602,
+					"dcKw": 175,
+					"acKw": 11,
+					"acKwOptional": 22,
+					"connectors": [
+						"CCS2",
+						"TYPE2"
+					],
+					"source": "https://ev-database.org/imp/car/3109/BMW-iX-xDrive45",
+					"notes": "EV Database lists two WLTP figures (best and worst trim); we show the best one. A 22 kW on-board charger is optional."
+				}
+			]
+		},
+		{
+			"id": "r5",
+			"name": "Renault 5 E-Tech",
+			"body": "r5",
+			"personality": {
+				"es": "La pequeña estrella retro.",
+				"en": "The tiny retro star."
+			},
+			"colors": [
+				"#f2c230",
+				"#f1f2ef",
+				"#2b4f7e",
+				"#1b1e25",
+				"#7fb6a8"
+			],
+			"defaultColor": "#f2c230",
+			"variants": [
+				{
+					"id": "r5-52",
+					"name": "Renault 5 E-Tech 52 kWh 150 hp",
+					"kind": "bev",
+					"usableKwh": 52,
+					"wltpKm": 416,
+					"dcKw": 101,
+					"acKw": 11,
+					"connectors": [
+						"CCS2",
+						"TYPE2"
+					],
+					"source": "https://ev-database.org/car/2135/Renault-5-E-Tech-52kWh-150hp",
+					"notes": "EV Database lists two WLTP figures (best and worst trim); we show the best one."
+				}
+			]
+		},
+		{
+			"id": "mg4",
+			"name": "MG4 Electric",
+			"body": "mg4",
+			"personality": {
+				"es": "El héroe low cost.",
+				"en": "The budget hero."
+			},
+			"colors": [
+				"#f07a22",
+				"#f1f2ef",
+				"#8e959e",
+				"#1b1e25",
+				"#2b55c4"
+			],
+			"defaultColor": "#f07a22",
+			"variants": [
+				{
+					"id": "mg4-lr",
+					"name": "MG4 Long Range 64 kWh (MY26)",
+					"kind": "bev",
+					"usableKwh": 61.7,
+					"wltpKm": 452,
+					"dcKw": 154,
+					"acKw": 11,
+					"connectors": [
+						"CCS2",
+						"TYPE2"
+					],
+					"source": "https://ev-database.org/imp/car/3467/MG-MG4-Premium-Long-Range",
+					"notes": "Some markets get a 6.6 kW on-board charger instead of 11 kW."
+				}
+			]
+		},
+		{
+			"id": "dolphin",
+			"name": "BYD Dolphin",
+			"body": "dolphin",
+			"personality": {
+				"es": "El burbujeante.",
+				"en": "The bubbly one."
+			},
+			"colors": [
+				"#2bb3b1",
+				"#f1f2ef",
+				"#f2b6c6",
+				"#8e959e",
+				"#1b1e25"
+			],
+			"defaultColor": "#2bb3b1",
+			"variants": [
+				{
+					"id": "dolphin-60",
+					"name": "Dolphin 60.4 kWh (MY25)",
+					"kind": "bev",
+					"usableKwh": 60.5,
+					"wltpKm": 426,
+					"dcKw": 110,
+					"acKw": 11,
+					"connectors": [
+						"CCS2",
+						"TYPE2"
+					],
+					"source": "https://ev-database.org/uk/car/3297/BYD-DOLPHIN-604-kWh"
+				}
+			]
+		},
+		{
+			"id": "seal",
+			"name": "BYD Seal",
+			"body": "seal",
+			"personality": {
+				"es": "La nadadora elegante.",
+				"en": "The sleek swimmer."
+			},
+			"colors": [
+				"#3a63c9",
+				"#f1f2ef",
+				"#8e959e",
+				"#1b1e25",
+				"#2d3b4f"
+			],
+			"defaultColor": "#3a63c9",
+			"variants": [
+				{
+					"id": "seal-rwd",
+					"name": "Seal 82.5 kWh RWD Design (MY26)",
+					"kind": "bev",
+					"usableKwh": 82.5,
+					"wltpKm": 570,
+					"dcKw": 150,
+					"acKw": 11,
+					"connectors": [
+						"CCS2",
+						"TYPE2"
+					],
+					"source": "https://ev-database.org/car/3515/BYD-SEAL-825-kWh-RWD-Design"
+				}
+			]
+		},
+		{
+			"id": "polestar2",
+			"name": "Polestar 2",
+			"body": "polestar2",
+			"personality": {
+				"es": "El minimalista.",
+				"en": "The minimalist."
+			},
+			"colors": [
+				"#eef0f0",
+				"#1b1e25",
+				"#8e959e",
+				"#c9a46a",
+				"#2c4f8c"
+			],
+			"defaultColor": "#eef0f0",
+			"variants": [
+				{
+					"id": "polestar2-lr-sm",
+					"name": "Polestar 2 Long Range Single Motor (MY26)",
+					"kind": "bev",
+					"usableKwh": 79,
+					"wltpKm": 659,
+					"dcKw": 207,
+					"acKw": 11,
+					"connectors": [
+						"CCS2",
+						"TYPE2"
+					],
+					"source": "https://ev-database.org/car/3151/Polestar-2-Long-Range-Single-Motor",
+					"notes": "EV Database lists two WLTP figures (best and worst trim); we show the best one."
+				}
+			]
+		},
+		{
+			"id": "taycan",
+			"name": "Porsche Taycan",
+			"body": "taycan",
+			"personality": {
+				"es": "El fanfarrón.",
+				"en": "The show-off."
+			},
+			"colors": [
+				"#5e9c4c",
+				"#f1f2ef",
+				"#1b1e25",
+				"#b3202e",
+				"#8e959e"
+			],
+			"defaultColor": "#5e9c4c",
+			"variants": [
+				{
+					"id": "taycan-plus",
+					"name": "Taycan with Performance Battery Plus (2024)",
+					"kind": "bev",
+					"usableKwh": 97,
+					"wltpKm": 678,
+					"dcKw": 322,
+					"acKw": 11,
+					"acKwOptional": 22,
+					"connectors": [
+						"CCS2",
+						"TYPE2"
+					],
+					"source": "https://ev-database.org/car/2099/Porsche-Taycan-Plus",
+					"notes": "EV Database lists two WLTP figures (best and worst trim); we show the best one. A 22 kW on-board charger is optional."
+				}
+			]
+		},
+		{
+			"id": "eqa",
+			"name": "Mercedes EQA",
+			"body": "eqa",
+			"personality": {
+				"es": "El primo pequeño del GLC.",
+				"en": "GLC's little cousin."
+			},
+			"colors": [
+				"#c7ccd3",
+				"#1b1e25",
+				"#f1f2ef",
+				"#2f4d7a",
+				"#7a1f2b"
+			],
+			"defaultColor": "#c7ccd3",
+			"variants": [
+				{
+					"id": "eqa-250plus",
+					"name": "EQA 250+",
+					"kind": "bev",
+					"usableKwh": 70.5,
+					"wltpKm": 560,
+					"dcKw": 102,
+					"acKw": 11,
+					"connectors": [
+						"CCS2",
+						"TYPE2"
+					],
+					"source": "https://ev-database.org/uk/car/1985/Mercedes-Benz-EQA-250plus",
+					"notes": "EV Database lists two WLTP figures (best and worst trim); we show the best one."
+				}
+			]
+		},
+		{
+			"id": "eqb",
+			"name": "Mercedes EQB",
+			"body": "eqb",
+			"personality": {
+				"es": "El primo cuadrado del GLC, con siete plazas.",
+				"en": "GLC's boxy cousin, with seven seats."
+			},
+			"colors": [
+				"#b9bfc7",
+				"#1b1e25",
+				"#f1f2ef",
+				"#2f4d7a",
+				"#7a1f2b"
+			],
+			"defaultColor": "#b9bfc7",
+			"variants": [
+				{
+					"id": "eqb-250plus",
+					"name": "EQB 250+",
+					"kind": "bev",
+					"usableKwh": 70.5,
+					"wltpKm": 536,
+					"dcKw": 102,
+					"acKw": 11,
+					"connectors": [
+						"CCS2",
+						"TYPE2"
+					],
+					"source": "https://ev-database.org/uk/car/1988/Mercedes-Benz-EQB-250plus",
+					"notes": "EV Database lists two WLTP figures (best and worst trim); we show the best one. The DC figure is an EV Database estimate: Mercedes has not published it."
+				}
+			]
+		},
+		{
+			"id": "eqe",
+			"name": "Mercedes EQE",
+			"body": "eqe",
+			"personality": {
+				"es": "El primo de morro corto del GLC.",
+				"en": "GLC's cab-forward cousin."
+			},
+			"colors": [
+				"#d4d8de",
+				"#1b1e25",
+				"#f1f2ef",
+				"#2f4d7a",
+				"#7a1f2b"
+			],
+			"defaultColor": "#d4d8de",
+			"variants": [
+				{
+					"id": "eqe-350plus",
+					"name": "EQE 350+ (MY25)",
+					"kind": "bev",
+					"usableKwh": 96,
+					"wltpKm": 690,
+					"dcKw": 173,
+					"acKw": 11,
+					"connectors": [
+						"CCS2",
+						"TYPE2"
+					],
+					"source": "https://ev-database.org/uk/car/3240/Mercedes-Benz-EQE-350plus",
+					"notes": "EV Database lists two WLTP figures (best and worst trim); we show the best one."
+				}
+			]
+		},
+		{
+			"id": "eqs",
+			"name": "Mercedes EQS",
+			"body": "eqs",
+			"personality": {
+				"es": "El primo mayor del GLC.",
+				"en": "GLC's eldest cousin."
+			},
+			"colors": [
+				"#aeb4bd",
+				"#1b1e25",
+				"#f1f2ef",
+				"#2f4d7a",
+				"#7a1f2b"
+			],
+			"defaultColor": "#aeb4bd",
+			"variants": [
+				{
+					"id": "eqs-450plus",
+					"name": "EQS 450+ (2024-2026)",
+					"kind": "bev",
+					"usableKwh": 118,
+					"wltpKm": 822,
+					"dcKw": 200,
+					"acKw": 11,
+					"connectors": [
+						"CCS2",
+						"TYPE2"
+					],
+					"source": "https://ev-database.org/car/2193/Mercedes-Benz-EQS-450plus",
+					"notes": "EV Database lists two WLTP figures (best and worst trim); we show the best one. This page covers cars sold from April 2024 to April 2026; the newest model year may differ."
+				}
+			]
+		},
+		{
+			"id": "generic",
+			"name": "Other EV",
+			"body": "generic",
+			"personality": {
+				"es": "Un lienzo en blanco: tú eliges el color.",
+				"en": "A blank slate: you pick the colour."
+			},
+			"colors": [
+				"#ff9f1c",
+				"#34d399",
+				"#ff6b6b",
+				"#2b55c4",
+				"#8e959e"
+			],
+			"defaultColor": "#ff9f1c",
+			"variants": [
+				{
+					"id": "generic-60",
+					"name": "Typical compact EV",
+					"kind": "bev",
+					"usableKwh": 60,
+					"wltpKm": 420,
+					"dcKw": 100,
+					"acKw": 11,
+					"connectors": [
+						"CCS2",
+						"TYPE2"
+					],
+					"source": "",
+					"notes": "Typical values, not a specific model. Charge times and range are rough guides."
+				}
+			],
+			"label": {
+				"es": "Otro eléctrico",
+				"en": "Other EV"
+			}
 		}
 	]
 }

@@ -1,5 +1,7 @@
 import { CONDITION_CODES, CONNECTOR_BITS, USAGE_CODES, type Charger, type Condition, type Live, type Snapshot, type Usage } from '#lib/data/types';
 import { filters } from './filters.svelte';
+import { shardOf } from '#lib/data/sql';
+import { API_BASE } from '#lib/client/api';
 
 /** Light charger record used by the map and list. Full details load on demand. */
 export interface MapCharger {
@@ -12,6 +14,8 @@ export interface MapCharger {
 	live: Live;
 	liveAt: string | null;
 	liveSource: string | null;
+	liveExpires: string | null;
+	liveReports: number;
 	operator: string | null;
 	points: number | null;
 	usage: Usage;
@@ -48,6 +52,8 @@ export async function loadChargers(fetcher: typeof fetch = fetch) {
 				live: 'nodata',
 				liveAt: null,
 				liveSource: null,
+				liveExpires: null,
+				liveReports: 0,
 				operator,
 				points: r[7] || null,
 				usage: USAGE_CODES[r[8]] ?? 'unknown',
@@ -85,15 +91,25 @@ export function matchesFilters(c: MapCharger): boolean {
 const cache = new Map<string, Charger>();
 export async function loadDetail(id: string, fetcher: typeof fetch = fetch): Promise<Charger | null> {
 	if (cache.has(id)) return cache.get(id)!;
-	const res = await fetcher(`/api/chargers/${encodeURIComponent(id)}`);
-	if (!res.ok) return null;
-	const c = (await res.json()) as Charger;
-	cache.set(id, c);
+	// The native app carries the detail files with it; the website asks its API (fresher once D1
+	// is seeded) and falls back to the same static files when that fails.
+	let c: Charger | null = null;
+	if (!API_BASE) {
+		const res = await fetcher(`/api/chargers/${encodeURIComponent(id)}`).catch(() => null);
+		if (res?.ok) c = (await res.json()) as Charger;
+	}
+	if (!c) {
+		const res = await fetcher(`/data/details/${shardOf(id)}.json`).catch(() => null);
+		if (res?.ok) c = ((await res.json()) as Record<string, Charger>)[id] ?? null;
+	}
+	if (c) cache.set(id, c);
 	return c;
 }
 
+let index: { of: MapCharger[]; byId: Map<string, MapCharger> } | null = null;
 export function findMapCharger(id: string) {
-	return data.all.find((c) => c.id === id) ?? null;
+	if (!index || index.of !== data.all) index = { of: data.all, byId: new Map(data.all.map((c) => [c.id, c])) };
+	return index.byId.get(id) ?? null;
 }
 
 export function distanceM(aLat: number, aLng: number, bLat: number, bLng: number) {

@@ -6,7 +6,7 @@ interface Filters {
 	minKw: number; // 0 = any
 	publicOnly: boolean;
 	operators: string[]; // empty = all
-	freeOnly: boolean; // needs live data; disabled in phase 1
+	freeOnly: boolean; // only chargers a driver recently reported free
 }
 
 const KEY = 'chispi:filters';
@@ -17,7 +17,7 @@ export const filters = $state<Filters>({ ...defaults, connectors: [], operators:
 export const KW_STEPS = [0, 7, 22, 50, 100, 150];
 
 export function activeFilterCount() {
-	return (filters.connectors.length ? 1 : 0) + (filters.minKw ? 1 : 0) + (filters.publicOnly ? 1 : 0) + (filters.operators.length ? 1 : 0);
+	return (filters.connectors.length ? 1 : 0) + (filters.minKw ? 1 : 0) + (filters.publicOnly ? 1 : 0) + (filters.operators.length ? 1 : 0) + (filters.freeOnly ? 1 : 0);
 }
 
 export function clearFilters() {

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { MapCharger } from '#lib/stores/chargers.svelte';
 	import { CONNECTOR_BITS, type ConnectorType } from '#lib/data/types';
-	import { t, formatDistance } from '#lib/i18n/index.svelte';
+	import { t, formatDistance, relativeTime } from '#lib/i18n/index.svelte';
 	import Icon from './Icon.svelte';
 
 	interface Props {
@@ -10,8 +10,11 @@
 		compatible: boolean | null;
 		href: string;
 		index?: number;
+		/** Favourite or watched: shows a small bell. */
+		watched?: boolean;
 	}
-	let { c, distance, compatible, href, index = 0 }: Props = $props();
+	let { c, distance, compatible, href, index = 0, watched = false }: Props = $props();
+	const LIVE_PILL = { free: 'bg-free text-[#053d29]', busy: 'bg-busy text-white', broken: 'bg-offline text-white' } as const;
 
 	const types = $derived((Object.keys(CONNECTOR_BITS) as ConnectorType[]).filter((k) => k !== 'OTHER' && c.mask & CONNECTOR_BITS[k]));
 	const vt = $derived(`ch-${c.id.replace(/[^a-z0-9]/gi, '')}`);
@@ -34,11 +37,17 @@
 		{/if}
 	</div>
 	<div class="min-w-0 flex-1">
-		<h3 class="truncate text-[17px] font-semibold" style="view-transition-name:{vt}-title">{c.name}</h3>
+		<h3 class="flex items-center gap-1.5 text-[17px] font-semibold">
+			<span class="truncate" style="view-transition-name:{vt}-title">{c.name}</span>
+			{#if watched}<Icon name="bell" size={15} filled class="shrink-0 text-spark-deep" />{/if}
+		</h3>
 		<p class="truncate text-[14px] text-ink-2">
-			{#if distance != null}<span class="font-semibold text-ink">{formatDistance(distance)}</span> · {/if}{c.operator ?? t(`usage.${c.usage}`)}
+			{#if distance != null}<span class="font-semibold text-ink">{formatDistance(distance)}</span>{' · '}{/if}{c.operator ?? t(`usage.${c.usage}`)}
 		</p>
 		<div class="mt-1.5 flex flex-wrap items-center gap-1.5 text-[12px] font-semibold">
+			{#if c.live !== 'nodata'}
+				<span class="rounded-full px-2 py-0.5 {LIVE_PILL[c.live]}">{t(`live.${c.live}Short`, { ago: relativeTime(c.liveAt) })}</span>
+			{/if}
 			{#each types as tp (tp)}
 				<span class="rounded-full bg-surface px-2 py-0.5 text-ink-2">{t(`connectors.${tp}`)}</span>
 			{/each}

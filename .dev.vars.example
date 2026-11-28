@@ -1,3 +1,25 @@
 # Copy to .dev.vars for local development. Never commit .dev.vars.
-# Free key from https://openchargemap.org/site/profile/applications (only the cron Worker needs it)
+# In production, set each one with: npx wrangler secret put <NAME>
+
+# Free key from https://openchargemap.org/site/profile/applications (only the data refresh needs it)
 OCM_API_KEY=
+
+# Web Push. Generate your own pair with: npm run vapid
+VAPID_PUBLIC_KEY=
+VAPID_PRIVATE_KEY=
+VAPID_SUBJECT=mailto:hola@chispiapp.com
+
+# Shared secret between the cron trigger and /api/cron/tick. Any long random string:
+#   node -e "console.log(crypto.randomUUID()+crypto.randomUUID())"
+CRON_SECRET=
+
+# Optional accounts (magic links by email) through Resend. Leave empty to hide accounts.
+# Locally, the link appears in the app instead of an email.
+RESEND_API_KEY=
+MAIL_FROM=Chispi <hola@chispiapp.com>
+
+# Optional, Phase 4 native push: the Firebase service account JSON on one line.
+FCM_SERVICE_ACCOUNT=
+
+# The public address, used in magic links. Leave empty locally.
+PUBLIC_ORIGIN=

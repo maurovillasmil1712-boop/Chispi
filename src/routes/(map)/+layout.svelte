@@ -17,6 +17,10 @@
 	import { garage, currentModel, currentVariant } from '#lib/stores/garage.svelte';
 	import { settings, isDark, firstOpenToday } from '#lib/stores/settings.svelte';
 	import { location, locate, MADRID } from '#lib/stores/location.svelte';
+	import { live, watchBox, onFreed, applyStatuses } from '#lib/stores/live.svelte';
+	import { rememberView } from '#lib/stores/view.svelte';
+	import { me } from '#lib/stores/me.svelte';
+	import { isFavourite } from '#lib/stores/favourites.svelte';
 	import { CONNECTOR_BITS, type ConnectorType } from '#lib/data/types';
 	import { t } from '#lib/i18n/index.svelte';
 
@@ -44,7 +48,15 @@
 		else setChispiState('searching');
 		loadChargers();
 		if (settings.location === 'granted') locate().then((ok) => ok && location.lat && mapView?.flyTo(location.lat, location.lng!, 13.5));
+		// A charger on screen goes from in use to free while you look: celebrate it.
+		return onFreed((c) => celebrate(c));
 	});
+
+	function onView(v: { bounds: [number, number, number, number]; center: { lat: number; lng: number }; zoom: number }) {
+		view = v;
+		watchBox(v.bounds);
+		rememberView(v.center.lat, v.center.lng, v.zoom);
+	}
 
 	const variant = $derived(currentVariant());
 	const model = $derived(currentModel());
@@ -142,23 +154,35 @@
 		if (c) mapView?.flyTo(c.lat, c.lng);
 	});
 
-	/** Dev only: play the "charger freed" moment on the nearest charger. */
+	/** The "charger freed" moment: sparks on the marker, Chispi cheers, your car drives over. */
+	function celebrate(target: MapCharger) {
+		if (!mapView || !view) return;
+		const [w, s, e, n] = view.bounds;
+		if (target.lng < w || target.lng > e || target.lat < s || target.lat > n) return;
+		mapView.burst(target.id);
+		setChispiState('happy', { for: 2600 });
+		say(t('live.freedSay', { name: target.name }));
+		const to = mapView.project(target.lat, target.lng);
+		const from = location.lat != null ? mapView.project(location.lat, location.lng!) : null;
+		if (to) driving = { from: from ?? { x: 40, y: window.innerHeight - 260 }, to, key: Date.now() };
+	}
+
+	/** Dev only: pretend a driver reported the nearest charger busy, then free. */
 	function simulateFreed() {
 		const target = list.find((x) => x.c.condition === 'operational')?.c;
-		if (!target || !mapView) return;
-		target.live = 'free';
-		target.liveAt = new Date().toISOString();
-		target.liveSource = t('dev.simulation');
-		data.all = [...data.all];
+		if (!target) return;
+		const now = Date.now();
+		const status = (s: 'busy' | 'free', ago: number) => ({
+			id: target.id,
+			status: s,
+			source: 'simulation',
+			reportedAt: new Date(now - ago).toISOString(),
+			expiresAt: new Date(now + 20 * 60_000).toISOString(),
+			reports: 1
+		});
+		applyStatuses([status('busy', 60_000)]);
 		simulated = true;
-		setTimeout(() => {
-			mapView?.burst(target.id);
-			setChispiState('happy', { for: 2600 });
-			say(`${t('status.free')}: ${target.name}`);
-			const to = mapView?.project(target.lat, target.lng);
-			const from = location.lat != null ? mapView?.project(location.lat, location.lng!) : null;
-			if (to) driving = { from: from ?? { x: 40, y: window.innerHeight - 260 }, to, key: Date.now() };
-		}, 80);
+		setTimeout(() => applyStatuses([status('free', 0)]), 80);
 	}
 
 	function driveArc(node: HTMLElement, d: { from: { x: number; y: number }; to: { x: number; y: number } }) {
@@ -189,7 +213,7 @@
 		center={MADRID}
 		bottomPadding={300}
 		onselect={select}
-		onview={(v) => (view = v)}
+		onview={onView}
 		ontileerror={() => (tilesError = true)}
 	/>
 
@@ -204,7 +228,7 @@
 			<Chip active={filters.connectors.includes('CCS2')} onclick={() => toggleConnector('CCS2')}>CCS2</Chip>
 			<Chip active={filters.connectors.includes('TYPE2')} onclick={() => toggleConnector('TYPE2')}>{t('connectors.TYPE2')}</Chip>
 			<Chip active={filters.minKw > 0} onclick={cycleKw}><Icon name="bolt" size={18} />{filters.minKw ? t('filters.kwAtLeast', { kw: filters.minKw }) : t('filters.minKw')}</Chip>
-			<Chip disabled title={t('filters.freeOnlyNote')}>{t('filters.freeOnly')}</Chip>
+			<Chip active={filters.freeOnly} onclick={() => (filters.freeOnly = !filters.freeOnly)} title={t('filters.freeOnlyNote')}><Icon name="bolt" size={18} filled={filters.freeOnly} />{t('filters.freeOnly')}</Chip>
 			<Chip active={filters.operators.length > 0} onclick={() => (filtersOpen = true)} haspopup>{t('filters.operator')}</Chip>
 		</div>
 	</header>
@@ -261,14 +285,20 @@
 			{#if data.status === 'ready' && list.length === 0}
 				<div class="flex flex-col items-center py-6 text-center">
 					<Chispi mood="sleepy" size={96} />
-					<p class="mt-2 text-[17px] font-semibold">{t('map.none')}</p>
-					<p class="text-ink-2">{t('map.noneHint')}</p>
+					{#if filters.freeOnly}
+						<p class="mt-2 text-[17px] font-semibold">{t('live.noneFree')}</p>
+						<p class="text-ink-2">{t('live.noneFreeHint')}</p>
+						<button class="squish mt-3 min-h-11 rounded-full bg-ink px-5 font-semibold text-ground" onclick={() => (filters.freeOnly = false)}>{t('live.showAll')}</button>
+					{:else}
+						<p class="mt-2 text-[17px] font-semibold">{t('map.none')}</p>
+						<p class="text-ink-2">{t('map.noneHint')}</p>
+					{/if}
 				</div>
 			{/if}
 			{#each list as { c, d }, i (c.id)}
-				<ChargerCard {c} distance={origin?.me ? d : null} compatible={(c.mask & carMask) !== 0} href="/cargador/{encodeURIComponent(c.id)}" index={i} />
+				<ChargerCard {c} distance={origin?.me ? d : null} compatible={(c.mask & carMask) !== 0} href="/cargador/{encodeURIComponent(c.id)}" index={i} watched={me.watches.includes(c.id) || isFavourite(c.id)} />
 			{/each}
-			<p class="px-2 pt-2 text-[13px] text-ink-3">{t('map.liveSoon')}</p>
+			<p class="px-2 pt-2 text-[13px] text-ink-3">{live.available === false ? t('live.unavailable') : t('live.footer')}</p>
 		</div>
 	</Sheet>
 

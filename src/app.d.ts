@@ -1,13 +1,10 @@
 // See https://svelte.dev/docs/kit/types#app.d.ts
-import type { D1Database } from '@cloudflare/workers-types';
-
 declare global {
+	interface ImportMetaEnv {
+		/** Where the API lives. Empty on the web (same origin); https://chispiapp.com in the native app. */
+		readonly VITE_API_BASE?: string;
+	}
 	namespace App {
-		interface Platform {
-			env?: {
-				DB?: D1Database;
-			};
-		}
 		interface PageState {
 			chargerId?: string;
 		}

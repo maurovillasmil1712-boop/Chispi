@@ -4,8 +4,9 @@
 /// <reference lib="webworker" />
 // Offline support: the app shell is precached, the charger snapshot is served stale-while-revalidate,
 // and map tiles are cached as you browse (capped) so the last area you looked at still works offline.
+// Alerts: shows "charger free" pushes, and handles their "Open" and "Stop watching" buttons.
 import { immutable, assets } from '$app/manifest';
-import { version } from '$app/environment';
+import { version } from '$app/env';
 
 const abs = (p: string) => (p.startsWith('/') ? p : `/${p}`);
 const build = immutable.map((f) => abs(f.path));
@@ -94,4 +95,69 @@ sw.addEventListener('fetch', (event) => {
 				.catch(async () => (await caches.match('/')) ?? Response.error())
 		);
 	}
+});
+
+// ---- Alerts ---------------------------------------------------------------------------------
+
+interface AlertData {
+	title?: string;
+	body?: string;
+	tag?: string;
+	url?: string;
+	kind?: 'freed' | 'test';
+	chargerId?: string;
+	source?: string;
+	reportedAt?: string;
+	actions?: { action: string; title: string }[];
+	stop?: string;
+}
+
+async function tellClients(message: unknown) {
+	const list = await sw.clients.matchAll({ type: 'window', includeUncontrolled: true });
+	for (const c of list) c.postMessage(message);
+}
+
+sw.addEventListener('push', (event) => {
+	let d: AlertData = {};
+	try {
+		d = (event.data?.json() as AlertData) ?? {};
+	} catch {
+		d = { title: 'Chispi', body: event.data?.text() };
+	}
+	const options: NotificationOptions & { actions?: AlertData['actions']; renotify?: boolean; timestamp?: number } = {
+		body: d.body,
+		tag: d.tag,
+		icon: '/icons/icon-192.png',
+		badge: '/icons/badge-96.png',
+		data: d,
+		actions: d.actions,
+		renotify: !!d.tag,
+		timestamp: d.reportedAt ? Date.parse(d.reportedAt) : Date.now()
+	};
+	event.waitUntil(Promise.all([sw.registration.showNotification(d.title ?? 'Chispi', options), tellClients({ type: 'chispi:alert', data: d })]));
+});
+
+sw.addEventListener('notificationclick', (event) => {
+	const d = (event.notification.data ?? {}) as AlertData;
+	event.notification.close();
+	if (event.action === 'stop' && d.stop) {
+		event.waitUntil(
+			fetch(d.stop, { method: 'POST' })
+				.then(() => tellClients({ type: 'chispi:unwatched', chargerId: d.chargerId }))
+				.catch(() => undefined)
+		);
+		return;
+	}
+	const url = new URL(d.url ?? '/', sw.location.origin).href;
+	event.waitUntil(
+		sw.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(async (list) => {
+			const open = list.find((c) => new URL(c.url).origin === sw.location.origin) as WindowClient | undefined;
+			if (open) {
+				await open.focus();
+				open.postMessage({ type: 'chispi:open', url: d.url ?? '/', data: d });
+				return;
+			}
+			await sw.clients.openWindow(url);
+		})
+	);
 });

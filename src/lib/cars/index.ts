@@ -1,7 +1,28 @@
 import data from './cars.json';
 import type { ConnectorType } from '#lib/data/types';
 
-export type BodyId = 'glc' | 'model3' | 'born' | 'id3';
+export type BodyId =
+	| 'glc'
+	| 'model3'
+	| 'born'
+	| 'id3'
+	| 'modely'
+	| 'id4'
+	| 'ioniq5'
+	| 'ev6'
+	| 'i4'
+	| 'ix'
+	| 'r5'
+	| 'mg4'
+	| 'dolphin'
+	| 'seal'
+	| 'polestar2'
+	| 'taycan'
+	| 'eqa'
+	| 'eqb'
+	| 'eqe'
+	| 'eqs'
+	| 'generic';
 
 export interface CarVariant {
 	id: string;
@@ -22,6 +43,8 @@ export interface CarVariant {
 export interface CarModel {
 	id: string;
 	name: string;
+	/** Localised display name, for entries that aren't a real model name (e.g. "Other EV"). */
+	label?: { es: string; en: string };
 	body: BodyId;
 	hero?: boolean;
 	personality: { es: string; en: string };
@@ -36,6 +59,15 @@ export const carsCheckedAt = data.checkedAt;
 
 export function getModel(id: string | null | undefined): CarModel {
 	return cars.find((c) => c.id === id) ?? cars[0];
+}
+
+export function modelName(m: CarModel, locale: 'es' | 'en'): string {
+	return m.label?.[locale] ?? m.name;
+}
+
+/** The EQ family (and the electric GLC) get the glowing light-dot grille. */
+export function eqFace(m: CarModel, v?: CarVariant): boolean {
+	return m.id.startsWith('eq') || (m.id === 'glc' && !!v?.id.includes('-eq'));
 }
 
 export function getVariant(model: CarModel, id: string | null | undefined): CarVariant {

@@ -5,8 +5,11 @@ export type ConnectorType = 'CCS2' | 'TYPE2' | 'CHADEMO' | 'SCHUKO' | 'TESLA' | 
 /** Physical condition reported by the static source. This is NOT live availability. */
 export type Condition = 'operational' | 'broken' | 'unknown';
 
-/** Live availability. Phase 1 has no live source, so every charger is 'nodata'. */
-export type Live = 'free' | 'busy' | 'nodata';
+/**
+ * Live availability. Today it comes from driver check-ins, which expire on their own;
+ * a licensed operator feed can be added later (see src/lib/server/live.ts). 'nodata' is the honest default.
+ */
+export type Live = 'free' | 'busy' | 'broken' | 'nodata';
 
 export type Usage = 'public' | 'membership' | 'payatlocation' | 'customers' | 'restricted' | 'unknown';
 

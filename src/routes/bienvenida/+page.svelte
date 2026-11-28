@@ -4,10 +4,13 @@
 	import CarCharacter from '#lib/cars/CarCharacter.svelte';
 	import CarPicker from '#lib/components/CarPicker.svelte';
 	import Icon from '#lib/components/Icon.svelte';
-	import { garage, chooseModel, currentModel } from '#lib/stores/garage.svelte';
+	import { garage, chooseModel, currentModel, currentVariant } from '#lib/stores/garage.svelte';
+	import { modelName, eqFace } from '#lib/cars';
 	import { settings, env } from '#lib/stores/settings.svelte';
 	import { locate, location } from '#lib/stores/location.svelte';
-	import { t } from '#lib/i18n/index.svelte';
+	import { t, i18n } from '#lib/i18n/index.svelte';
+	import { enablePush } from '#lib/client/push.svelte';
+	import { syncMe } from '#lib/stores/me.svelte';
 
 	type Step = 'hello' | 'car' | 'variant' | 'color' | 'location' | 'notifications';
 	let step = $state<Step>('hello');
@@ -37,17 +40,24 @@
 		setTimeout(next, ok ? 900 : 1600);
 	}
 
+	let notifMsg = $state('');
+	let notifBusy = $state(false);
 	async function askNotifications() {
 		settings.notifications = 'wanted';
-		// Push needs the app on the home screen on iPhone; elsewhere we can ask now.
-		if (!(env.ios && !env.standalone) && 'Notification' in window && Notification.permission === 'default') {
-			try {
-				await Notification.requestPermission();
-			} catch {
-				/* ignore */
-			}
+		// iPhone only allows push once Chispi is on the home screen: explain, and carry on.
+		if (env.ios && !env.standalone) {
+			notifMsg = t('onboarding.notificationsIos');
+			setTimeout(finish, 2600);
+			return;
 		}
-		finish();
+		notifBusy = true;
+		await syncMe();
+		const state = await enablePush();
+		notifBusy = false;
+		if (state === 'on') {
+			notifMsg = t('onboarding.notificationsOn');
+			setTimeout(finish, 900);
+		} else finish();
 	}
 
 	const chispiMood = $derived(step === 'hello' ? 'wave' : step === 'location' ? (location.status === 'locating' ? 'searching' : 'idle') : step === 'notifications' ? 'happy' : 'idle');
@@ -82,11 +92,11 @@
 				<h1 class="text-[34px]">{t('onboarding.pickCar')}</h1>
 				<p class="mt-2 mb-5 text-[17px] text-ink-2">{t('onboarding.pickCarBody')}</p>
 				<div class="flex-1"><CarPicker selected={garage.modelId} onpick={chooseModel} /></div>
-				<button class="cta squish mt-5" onclick={next}>{t('onboarding.next')}</button>
+				<div class="sticky-cta sticky bottom-0 z-10 -mx-5 mt-3 px-5 pt-4 pb-1"><button class="cta squish w-full" onclick={next}>{t('onboarding.next')}</button></div>
 			{:else if step === 'variant'}
 				<h1 class="text-[34px]">{t('onboarding.variantTitle')}</h1>
 				<p class="mt-2 mb-5 text-[17px] text-ink-2">{t('onboarding.variantBody')}</p>
-				<div class="flex justify-center py-2"><CarCharacter body={model.body} color={garage.color} mood="plugged" width={280} glowGrille={garage.variantId.includes('-eq')} /></div>
+				<div class="flex justify-center py-2"><CarCharacter body={model.body} color={garage.color} mood="plugged" width={280} glowGrille={eqFace(model, currentVariant())} /></div>
 				<div class="mt-4 flex flex-1 flex-col gap-2.5" role="radiogroup">
 					{#each model.variants as v (v.id)}
 						<button
@@ -109,7 +119,7 @@
 				<p class="mt-2 text-[17px] text-ink-2">{t('onboarding.pickColorBody')}</p>
 				<div class="flex flex-1 flex-col items-center justify-center">
 					<div class="stage grid w-full place-items-center rounded-[32px] bg-surface-2 py-10">
-						<CarCharacter body={model.body} color={garage.color} mood="happy" width={300} label={model.name} glowGrille={garage.variantId.includes('-eq')} />
+						<CarCharacter body={model.body} color={garage.color} mood="happy" width={300} label={modelName(model, i18n.locale)} glowGrille={eqFace(model, currentVariant())} />
 					</div>
 					<div class="mt-6 flex flex-wrap justify-center gap-3" role="radiogroup" aria-label={t('onboarding.pickColor')}>
 						{#each model.colors as col (col)}
@@ -145,9 +155,9 @@
 					</div>
 					<h1 class="mt-6 text-[34px]">{t('onboarding.notifications')}</h1>
 					<p class="mt-3 max-w-[22rem] text-[17px] text-ink-2">{t('onboarding.notificationsBody')}</p>
-					<p class="mt-3 max-w-[22rem] rounded-2xl bg-surface-2 px-4 py-2 text-[14px] text-ink-2">{t('onboarding.notificationsSoon')}</p>
+					{#if notifMsg}<p class="mt-4 max-w-[22rem] rounded-2xl bg-surface-2 px-4 py-2 text-[15px] font-semibold" role="status">{notifMsg}</p>{/if}
 				</div>
-				<button class="cta squish" onclick={askNotifications}><Icon name="bell" />{t('onboarding.allowNotifications')}</button>
+				<button class="cta squish" onclick={askNotifications} disabled={notifBusy}><Icon name="bell" />{t('onboarding.allowNotifications')}</button>
 				<button
 					class="ghost squish mt-2"
 					onclick={() => {
@@ -194,6 +204,9 @@
 			opacity: 1;
 			transform: none;
 		}
+	}
+	.sticky-cta {
+		background: linear-gradient(to top, var(--ground) 70%, transparent);
 	}
 	.swatch {
 		box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--ink) 16%, transparent);
